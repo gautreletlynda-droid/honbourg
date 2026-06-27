@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portail officiel de Honbourg</title>
+  <style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#080b14;color:#f1f5ff}a{color:inherit;text-decoration:none}nav{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;background:rgba(5,8,18,.75);backdrop-filter:blur(10px);position:sticky;top:0}.brand{font-size:24px;font-weight:800;color:#ffd36b}.links{display:flex;gap:18px}.links a{opacity:.85}.links a:hover{color:#ffd36b}.hero{min-height:78vh;background:radial-gradient(circle at top,#243a73,#080b14 55%)}.hero-content{padding:90px 8% 120px;max-width:900px}.badge{display:inline-block;padding:8px 13px;background:#ffd36b22;border:1px solid #ffd36b55;border-radius:999px;color:#ffd36b}h1{font-size:56px;margin:18px 0}h2{font-size:32px;color:#ffd36b}.hero p{font-size:20px;line-height:1.5;color:#d9e2ff}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;border:1px solid #ffd36b66;background:#10192f;color:#fff;padding:13px 18px;border-radius:12px;cursor:pointer;font-weight:700}.btn.primary{background:#ffd36b;color:#1b1300}.btn:hover{transform:translateY(-1px)}main{width:min(1050px,92%);margin:-60px auto 60px}.card{background:#10182b;border:1px solid #243557;border-radius:20px;padding:28px;margin:24px 0;box-shadow:0 15px 45px #0007}ul{line-height:1.8}label{display:block;margin:16px 0;font-weight:700}input,select,textarea{width:100%;margin-top:7px;padding:13px;border-radius:10px;border:1px solid #34476e;background:#07101f;color:#fff;font-size:15px}textarea{resize:vertical}.exam-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0}#subjectBox,#timer{padding:14px 18px;border-radius:12px;background:#07101f;border:1px solid #34476e;font-weight:800}#timer{color:#ffd36b;font-size:24px}.hidden{display:none}.status{font-weight:800;margin-top:12px}.ok{color:#72f5a6}.err{color:#ff7d7d}footer{text-align:center;padding:30px;color:#96a7ca}@media(max-width:700px){h1{font-size:38px}nav{display:block}.links{margin-top:15px;flex-wrap:wrap}.hero-content{padding:55px 6% 90px}}
+
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <div class="brand">🏛️ Honbourg</div>
+      <div class="links">
+        <a href="#accueil">Accueil</a>
+        <a href="#recrutement">Recrutement</a>
+        <a href="#justice">Justice</a>
+        <a href="#reglement">Règlement</a>
+      </div>
+    </nav>
+    <section id="accueil" class="hero-content">
+      <p class="badge">Ville RP • Administration • Justice</p>
+      <h1>Portail officiel de Honbourg</h1>
+      <p>Dépose une candidature, passe le brevet de recrutement ou ouvre un dossier judiciaire directement depuis ce site.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#recrutement">Passer le brevet</a>
+        <a class="btn" href="#justice">Déposer un dossier judiciaire</a>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="reglement" class="card">
+      <h2>📜 Règlement rapide</h2>
+      <ul>
+        <li>Respect obligatoire envers les joueurs, admins, juges et policiers.</li>
+        <li>Pas de vol, grief, triche, insultes ou contournement de sanction.</li>
+        <li>Les dossiers judiciaires doivent être clairs et honnêtes.</li>
+        <li>Les fausses accusations peuvent être sanctionnées.</li>
+      </ul>
+    </section>
+
+    <section id="recrutement" class="card">
+      <h2>📝 Brevet de recrutement</h2>
+      <p>Un sujet A, B ou C est choisi automatiquement. Tu as <strong>30 minutes</strong>. À la fin du temps, la candidature est envoyée automatiquement.</p>
+      <div class="exam-top">
+        <div id="subjectBox">Sujet : pas encore commencé</div>
+        <div id="timer">30:00</div>
+      </div>
+      <button class="btn primary" id="startExam">Commencer le brevet</button>
+      <form id="recruitForm" class="hidden">
+        <label>Pseudo Discord<input required name="discord" placeholder="ex: joueur#0000 ou @pseudo" /></label>
+        <label>Pseudo Minecraft<input required name="minecraft" placeholder="ex: zartok_" /></label>
+        <label>Âge<input required name="age" type="number" min="10" max="99" /></label>
+        <div id="examQuestions"></div>
+        <label>Pourquoi veux-tu rejoindre Honbourg ?<textarea required name="motivation" rows="5"></textarea></label>
+        <label>As-tu déjà eu une sanction ? Explique honnêtement.<textarea name="sanction" rows="4"></textarea></label>
+        <button class="btn primary" type="submit">Envoyer ma candidature</button>
+        <p id="recruitStatus" class="status"></p>
+      </form>
+    </section>
+
+    <section id="justice" class="card">
+      <h2>⚖️ Dossier judiciaire</h2>
+      <p>Utilise ce formulaire pour déposer une plainte, une défense, une contestation ou une demande de procès.</p>
+      <form id="justiceForm">
+        <label>Ton pseudo Discord<input required name="discord" /></label>
+        <label>Ton pseudo Minecraft<input required name="minecraft" /></label>
+        <label>Type de dossier<select required name="type">
+          <option value="Plainte">Plainte</option>
+          <option value="Défense">Défense</option>
+          <option value="Contestation de sanction">Contestation de sanction</option>
+          <option value="Demande de procès">Demande de procès</option>
+          <option value="Signalement">Signalement</option>
+        </select></label>
+        <label>Personne accusée ou concernée<input name="accuse" placeholder="pseudo si connu" /></label>
+        <label>Résumé du problème<textarea required name="probleme" rows="5"></textarea></label>
+        <label>Ta défense / ta version des faits<textarea required name="defense" rows="5"></textarea></label>
+        <label>Preuves disponibles<textarea name="preuves" rows="4" placeholder="liens images, vidéos, messages, témoins..."></textarea></label>
+        <label>Témoins<textarea name="temoins" rows="3"></textarea></label>
+        <label>Niveau d'urgence<select name="urgence"><option>Normal</option><option>Important</option><option>Urgent</option></select></label>
+        <button class="btn primary" type="submit">Envoyer le dossier judiciaire</button>
+        <p id="justiceStatus" class="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>© Honbourg RP — Portail communautaire</footer>
+  <script>
+const WEBHOOK_RECRUTEMENT = "https://discord.com/api/webhooks/1520230828439896074/i3vKdJgLYSnEGgewQVNj-Amx4XA-dHl4jX8Nn5ksq6tC99D9Q87aeDX5IBGwN61vMN_L";
+const WEBHOOK_JUSTICE = "https://discord.com/api/webhooks/1520351515351711767/fJD-K0bDa4vE_3w1GpF2IVKFXJamqysJhgoUNx4c9_Zd8hMVKkD4KQ4bGCHRjcTknbkW";
+
+const sujets = {
+  A: [
+    "Un joueur vole dans un coffre. Que fais-tu ?",
+    "Explique pourquoi le respect est important dans une ville RP.",
+    "Un admin te demande de rendre un objet obtenu par erreur. Que fais-tu ?",
+    "Quelle sanction te semble juste pour des insultes répétées ?"
+  ],
+  B: [
+    "Tu vois deux joueurs se disputer. Comment réagis-tu ?",
+    "Explique ce que tu peux apporter à Honbourg.",
+    "Un ami te demande de couvrir une triche. Que fais-tu ?",
+    "Pourquoi faut-il respecter les décisions de justice de la ville ?"
+  ],
+  C: [
+    "Un joueur t'accuse à tort. Que fais-tu ?",
+    "Explique ce qu'est un bon citoyen dans Honbourg.",
+    "Tu trouves un bug qui permet de gagner de l'argent. Que fais-tu ?",
+    "Comment aider un nouveau joueur à s'intégrer ?"
+  ]
+};
+
+let selectedSubject = null;
+let timerInterval = null;
+let remaining = 30 * 60;
+let sentRecruit = false;
+
+function postDiscord(webhook, content) {
+  return fetch(webhook, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content })
+  });
+}
+
+function fmt(sec){const m=String(Math.floor(sec/60)).padStart(2,"0");const s=String(sec%60).padStart(2,"0");return `${m}:${s}`;}
+
+const startBtn = document.getElementById("startExam");
+const recruitForm = document.getElementById("recruitForm");
+if(startBtn){
+  startBtn.addEventListener("click", () => {
+    const keys = Object.keys(sujets);
+    selectedSubject = keys[Math.floor(Math.random()*keys.length)];
+    document.getElementById("subjectBox").textContent = "Sujet : " + selectedSubject;
+    const q = sujets[selectedSubject].map((txt,i)=>`<label>Question ${i+1} — ${txt}<textarea required name="q${i+1}" rows="4"></textarea></label>`).join("");
+    document.getElementById("examQuestions").innerHTML = q;
+    recruitForm.classList.remove("hidden");
+    startBtn.disabled = true;
+    timerInterval = setInterval(() => {
+      remaining--;
+      document.getElementById("timer").textContent = fmt(remaining);
+      if(remaining <= 0){ clearInterval(timerInterval); sendRecruit(true); }
+    },1000);
+  });
+}
+
+async function sendRecruit(auto=false){
+  if(sentRecruit) return;
+  sentRecruit = true;
+  const fd = new FormData(recruitForm);
+  const content = `📩 **Nouvelle candidature Honbourg**\n\n⏱️ Envoi : ${auto ? "Automatique fin du temps" : "Manuel"}\n📘 Sujet : ${selectedSubject}\n👤 Discord : ${fd.get("discord")}\n🎮 Minecraft : ${fd.get("minecraft")}\n🎂 Âge : ${fd.get("age")}\n\n**Réponses brevet**\n1) ${fd.get("q1") || "Non répondu"}\n\n2) ${fd.get("q2") || "Non répondu"}\n\n3) ${fd.get("q3") || "Non répondu"}\n\n4) ${fd.get("q4") || "Non répondu"}\n\n**Motivation**\n${fd.get("motivation") || "Non répondu"}\n\n**Sanction passée**\n${fd.get("sanction") || "Aucune / non renseigné"}`;
+  const status = document.getElementById("recruitStatus");
+  try{ const r = await postDiscord(WEBHOOK_RECRUTEMENT, content); if(!r.ok) throw new Error("Discord refuse l'envoi"); status.textContent="✅ Candidature envoyée dans Discord."; status.className="status ok"; }
+  catch(e){ sentRecruit=false; status.textContent="❌ Erreur d'envoi. Vérifie le webhook."; status.className="status err"; }
+}
+
+if(recruitForm){ recruitForm.addEventListener("submit", e => { e.preventDefault(); clearInterval(timerInterval); sendRecruit(false); }); }
+
+const justiceForm = document.getElementById("justiceForm");
+if(justiceForm){
+  justiceForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const fd = new FormData(justiceForm);
+    const content = `⚖️ **Nouveau dossier judiciaire Honbourg**\n\n👤 Discord : ${fd.get("discord")}\n🎮 Minecraft : ${fd.get("minecraft")}\n📂 Type : ${fd.get("type")}\n⚠️ Urgence : ${fd.get("urgence")}\n👥 Personne concernée : ${fd.get("accuse") || "Non renseigné"}\n\n**Résumé du problème**\n${fd.get("probleme")}\n\n**Défense / version des faits**\n${fd.get("defense")}\n\n**Preuves**\n${fd.get("preuves") || "Aucune"}\n\n**Témoins**\n${fd.get("temoins") || "Aucun"}`;
+    const status = document.getElementById("justiceStatus");
+    try{ const r = await postDiscord(WEBHOOK_JUSTICE, content); if(!r.ok) throw new Error("Discord refuse l'envoi"); status.textContent="✅ Dossier envoyé dans Discord."; status.className="status ok"; justiceForm.reset(); }
+    catch(err){ status.textContent="❌ Erreur d'envoi. Vérifie le webhook."; status.className="status err"; }
+  });
+}
+
+  </script>
+</body>
+</html>
